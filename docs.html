@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Docs | ZeroHarness</title>
+  <meta name="description" content="ZeroHarness quickstart, CLI flags, Python SDK, plugins, and permission modes." />
+  <link rel="icon" type="image/svg+xml" href="./assets/zeroharness-mark.svg" />
+  <link rel="icon" type="image/png" href="./assets/zeroharness-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/site.css" />
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="./index.html">
+        <img src="./assets/zeroharness-mark.svg" alt="ZeroHarness" />
+        <span>zero<span class="dim">harness</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./index.html"><span class="idx">[0]</span>Home</a>
+        <a href="./product.html"><span class="idx">[1]</span>Product</a>
+        <a href="./docs.html" class="active"><span class="idx">[2]</span>Docs</a>
+        <a href="./changelog.html"><span class="idx">[3]</span>Changelog</a>
+        <a href="https://pypi.org/project/zeroharness/" target="_blank" rel="noopener">PyPI</a>
+        <a href="https://github.com/zeroharness-ai/zeroharness" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="nav-right">
+        <button class="theme-btn" id="themeToggle" type="button">Theme: Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="page-hero">
+        <div class="hero-tag"><span class="dot"></span><span>Documentation</span></div>
+        <h1>Quickstart &amp; Reference</h1>
+        <p class="lead">Install ZeroHarness in Python 3.11+, launch the bundled Web UI, or embed the Runtime directly in your own scripts.</p>
+      </section>
+
+      <section style="border-bottom: 0;">
+        <div class="doc-grid">
+          <aside class="doc-toc" aria-label="On this page">
+            <a href="#install">01. Installation</a>
+            <a href="#webui">02. Web UI Launcher</a>
+            <a href="#sdk">03. Python SDK</a>
+            <a href="#plugins">04. Plugins &amp; Skills</a>
+            <a href="#permissions">05. Permissions &amp; Storage</a>
+          </aside>
+
+          <article class="doc-article">
+            <section id="install">
+              <h2>01. Installation</h2>
+              <p>ZeroHarness requires Python 3.11 or newer and installs with zero third-party Python dependencies.</p>
+              <pre class="code-block">pip install zeroharness</pre>
+            </section>
+
+            <section id="webui">
+              <h2>02. Web UI Launcher</h2>
+              <p>Launch the local SSE/REST server and React Web UI with one command:</p>
+              <pre class="code-block">zeroharness web
+# headless / SSH without opening browser:
+zeroharness web --no-open
+# custom port:
+zeroharness-server --port 8765 --coding-tools</pre>
+            </section>
+
+            <section id="sdk">
+              <h2>03. Python SDK</h2>
+              <p>Embed the runtime directly in async Python workflows with custom tools:</p>
+              <pre class="code-block">import asyncio
+from harness import Agent, Runtime, tool
+
+@tool
+def ping(host: str) -> str:
+    return f"ok: {host}"
+
+async def main() -> None:
+    rt = Runtime(storage="./.zeroharness_data", workspace_root=".")
+    agent = Agent(id="coder", model="openai:gpt-5", tools=[ping])
+    res = await rt.run(agent, "Inspect the repo and run unit tests.")
+    print(res.output)
+
+asyncio.run(main())</pre>
+            </section>
+
+            <section id="plugins">
+              <h2>04. Plugins &amp; Skills</h2>
+              <p>Register Claude Code-compatible marketplaces, install plugins, and invoke skill slash commands directly from the composer:</p>
+              <pre class="code-block">/plugin marketplace add artemnovitckii/claude-animation-skills
+/plugin install animation-skills@claude-animation-skills
+/animation-skills:roblox TITLE: The Town Where Lies Become Bricks</pre>
+            </section>
+
+            <section id="permissions">
+              <h2>05. Permissions &amp; Storage</h2>
+              <ul>
+                <li><strong>Permission modes:</strong> <code>read-only</code>, <code>workspace-write</code>, and <code>full-access</code>.</li>
+                <li><strong>Persistent state:</strong> Sessions, events, todos, plugins, and <code>.env</code> credentials live in <code>~/.zeroharness/</code> across upgrades.</li>
+                <li><strong>Steer &amp; Interrupt:</strong> Queue a steer message for the next step or use Force Steer to cancel active thinking or tool calls mid-turn.</li>
+              </ul>
+            </section>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>zeroharness · Built by TrixSec · MIT License</span>
+      <div class="foot-links">
+        <a href="./index.html">Home</a>
+        <a href="./product.html">Product</a>
+        <a href="./changelog.html">Changelog</a>
+        <a href="https://github.com/zeroharness-ai/zeroharness" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+  <script src="./assets/site.js"></script>
+</body>
+</html>

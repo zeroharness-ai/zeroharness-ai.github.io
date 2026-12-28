@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Changelog | ZeroHarness</title>
+  <meta name="description" content="Release history for ZeroHarness (zeroharness)." />
+  <link rel="icon" type="image/svg+xml" href="./assets/zeroharness-mark.svg" />
+  <link rel="icon" type="image/png" href="./assets/zeroharness-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/site.css" />
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="./index.html">
+        <img src="./assets/zeroharness-mark.svg" alt="ZeroHarness" />
+        <span>zero<span class="dim">harness</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./index.html"><span class="idx">[0]</span>Home</a>
+        <a href="./product.html"><span class="idx">[1]</span>Product</a>
+        <a href="./docs.html"><span class="idx">[2]</span>Docs</a>
+        <a href="./changelog.html" class="active"><span class="idx">[3]</span>Changelog</a>
+        <a href="https://pypi.org/project/zeroharness/" target="_blank" rel="noopener">PyPI</a>
+        <a href="https://github.com/zeroharness-ai/zeroharness" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="nav-right">
+        <button class="theme-btn" id="themeToggle" type="button">Theme: Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="page-hero">
+        <div class="hero-tag"><span class="dot"></span><span>Releases</span></div>
+        <h1>Changelog</h1>
+        <p class="lead">Recent releases of ZeroHarness published to GitHub and PyPI.</p>
+      </section>
+
+      <section style="border-bottom: 0;">
+        <div class="release-list">
+          <div class="release-card">
+            <div class="release-head">
+              <h2>v0.4.11</h2>
+              <span class="release-date">2026-12-28</span>
+            </div>
+            <ul>
+              <li><strong>Elevated Hairline Feed:</strong> Crisp 1px left rail with grouped tool calls, separate collapsible Thought rows, auto-folding for long-horizon runs, and pre-TTFT Thinking indicator.</li>
+              <li><strong>Mission Dock TODO:</strong> Floating task dock above the composer with SQLite hydration so TodoTool and Web UI stay synced across restarts.</li>
+              <li><strong>Subagent Portal Dive:</strong> Dive into any subagent's live stream while the parent session keeps running concurrently.</li>
+              <li><strong>File Viewer &amp; Image Lightbox:</strong> Click file chips inside or outside the workspace, plus full-screen image previews before and after sending.</li>
+              <li><strong>Stability &amp; Windows Fixes:</strong> Raised session history replay to 10,000 events with payload slimming and eliminated Windows subprocess popups via CREATE_NO_WINDOW.</li>
+            </ul>
+          </div>
+
+          <div class="release-card">
+            <div class="release-head">
+              <h2>v0.4.10</h2>
+              <span class="release-date">2026-12-28</span>
+            </div>
+            <ul>
+              <li>Visible Copy, Revert, and Retry icon buttons on messages.</li>
+              <li>Unanchored VCS and dependency excludes in ripgrep glob/grep searches plus capped default results.</li>
+            </ul>
+          </div>
+
+          <div class="release-card">
+            <div class="release-head">
+              <h2>v0.4.9</h2>
+              <span class="release-date">2026-12-28</span>
+            </div>
+            <ul>
+              <li>Added Force Steer (interrupt active thinking or tool calls) and Cancel Steer in the runtime and Web UI composer.</li>
+            </ul>
+          </div>
+
+          <div class="release-card">
+            <div class="release-head">
+              <h2>v0.4.8</h2>
+              <span class="release-date">2026-12-27</span>
+            </div>
+            <ul>
+              <li>Per-session Web UI isolation so concurrent tabs never leak state, plus eager web tools and feedback memory recall.</li>
+            </ul>
+          </div>
+
+          <div class="release-card">
+            <div class="release-head">
+              <h2>v0.4.7</h2>
+              <span class="release-date">2026-12-27</span>
+            </div>
+            <ul>
+              <li>Atomic topic-file memory in MEMORY.md, read-back suppression on file writes/edits, and durable thinking traces in SQLite.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>zeroharness · Built by TrixSec · MIT License</span>
+      <div class="foot-links">
+        <a href="./index.html">Home</a>
+        <a href="./product.html">Product</a>
+        <a href="./docs.html">Docs</a>
+        <a href="https://github.com/zeroharness-ai/zeroharness" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+  <script src="./assets/site.js"></script>
+</body>
+</html>
