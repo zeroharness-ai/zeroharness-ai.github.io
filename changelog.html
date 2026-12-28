@@ -43,6 +43,19 @@
         <div class="release-list">
           <div class="release-card">
             <div class="release-head">
+              <h2>v0.4.12</h2>
+              <span class="release-date">2026-12-29</span>
+            </div>
+            <ul>
+              <li><strong>Immediate Stop Cancellation:</strong> Stop button and Force Steer now kill active <code>run_shell</code> subprocesses, cancel pre-executed tools, and trigger <code>POST /sessions/{sid}/cancel</code>.</li>
+              <li><strong>Plugin Marketplaces &amp; Slash Skills:</strong> Added <code>/plugin marketplace add</code>, <code>&lt;plugin&gt;@&lt;marketplace&gt;</code> installs, and direct <code>/plugin:skill</code> slash expansion with Web UI autocomplete.</li>
+              <li><strong>Prompt &amp; Permission Fixes:</strong> Updated system prompt to run safe local inspection tools directly, resolved relative write paths against <code>workspace_root</code> instead of CWD, and refined subagent completion guidance.</li>
+              <li><strong>Brand Assets:</strong> Updated the ZeroHarness Z icon to black on a light squircle across SVG, PNG, JPG, README, and Web UI.</li>
+            </ul>
+          </div>
+
+          <div class="release-card">
+            <div class="release-head">
               <h2>v0.4.11</h2>
               <span class="release-date">2026-12-28</span>
             </div>
