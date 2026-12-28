@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Docs | ZeroHarness</title>
-  <meta name="description" content="ZeroHarness quickstart, CLI flags, Python SDK, plugins, and permission modes." />
+  <meta name="description" content="ZeroHarness installation, CLI commands, Python SDK, plugins, MCP servers, and configuration." />
   <link rel="icon" type="image/svg+xml" href="./assets/zeroharness-mark.svg" />
   <link rel="icon" type="image/png" href="./assets/zeroharness-mark.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -36,41 +36,42 @@
   <main>
     <div class="wrap">
       <section class="page-hero">
-        <div class="hero-tag"><span class="dot"></span><span>Documentation</span></div>
-        <h1>Quickstart &amp; Reference</h1>
-        <p class="lead">Install ZeroHarness in Python 3.11+, launch the bundled Web UI, or embed the Runtime directly in your own scripts.</p>
+        <div class="hero-tag"><span class="dot"></span><span>Docs</span></div>
+        <h1>Documentation</h1>
+        <p class="lead">Install ZeroHarness, configure a provider, use slash commands and plugins, or embed the Python SDK.</p>
       </section>
 
       <section style="border-bottom: 0;">
         <div class="doc-grid">
           <aside class="doc-toc" aria-label="On this page">
-            <a href="#install">01. Installation</a>
-            <a href="#webui">02. Web UI Launcher</a>
+            <a href="#install">01. Install</a>
+            <a href="#cli">02. CLI &amp; Server</a>
             <a href="#sdk">03. Python SDK</a>
-            <a href="#plugins">04. Plugins &amp; Skills</a>
-            <a href="#permissions">05. Permissions &amp; Storage</a>
+            <a href="#commands">04. Slash Commands</a>
+            <a href="#plugins">05. Plugins &amp; Skills</a>
+            <a href="#storage">06. Storage &amp; Permissions</a>
           </aside>
 
           <article class="doc-article">
             <section id="install">
-              <h2>01. Installation</h2>
-              <p>ZeroHarness requires Python 3.11 or newer and installs with zero third-party Python dependencies.</p>
+              <h2>01. Install</h2>
+              <p>Requires Python 3.11 or newer. ZeroHarness has no third-party Python runtime dependencies.</p>
               <pre class="code-block">pip install zeroharness</pre>
             </section>
 
-            <section id="webui">
-              <h2>02. Web UI Launcher</h2>
-              <p>Launch the local SSE/REST server and React Web UI with one command:</p>
+            <section id="cli">
+              <h2>02. CLI &amp; Server</h2>
+              <p>Start the bundled Web UI or run single prompts directly from the terminal:</p>
               <pre class="code-block">zeroharness web
-# headless / SSH without opening browser:
 zeroharness web --no-open
-# custom port:
-zeroharness-server --port 8765 --coding-tools</pre>
+zeroharness-server --port 8765 --coding-tools
+zeroharness run "Inspect tests/ and fix failing assertions"
+zeroharness version</pre>
             </section>
 
             <section id="sdk">
               <h2>03. Python SDK</h2>
-              <p>Embed the runtime directly in async Python workflows with custom tools:</p>
+              <p>Create an Agent and Runtime with custom tools:</p>
               <pre class="code-block">import asyncio
 from harness import Agent, Runtime, tool
 
@@ -87,20 +88,37 @@ async def main() -> None:
 asyncio.run(main())</pre>
             </section>
 
-            <section id="plugins">
-              <h2>04. Plugins &amp; Skills</h2>
-              <p>Register Claude Code-compatible marketplaces, install plugins, and invoke skill slash commands directly from the composer:</p>
-              <pre class="code-block">/plugin marketplace add artemnovitckii/claude-animation-skills
-/plugin install animation-skills@claude-animation-skills
-/animation-skills:roblox TITLE: The Town Where Lies Become Bricks</pre>
+            <section id="commands">
+              <h2>04. Slash Commands</h2>
+              <ul>
+                <li><code>/compact</code>: Compact conversation history into a structured summary.</li>
+                <li><code>/context</code>: Show live token breakdown and cache budget.</li>
+                <li><code>/diff</code>, <code>/review</code>, <code>/commit</code>: Inspect changes and commit.</li>
+                <li><code>/branch</code>, <code>/rename</code>, <code>/tag</code>, <code>/resume</code>: Manage sessions.</li>
+                <li><code>/permissions mode &lt;read-only|workspace-write|full-access&gt;</code>: Set mode.</li>
+                <li><code>/btw &lt;question&gt;</code>: Ask a side question without altering session history.</li>
+              </ul>
             </section>
 
-            <section id="permissions">
-              <h2>05. Permissions &amp; Storage</h2>
+            <section id="plugins">
+              <h2>05. Plugins &amp; Skills</h2>
+              <p>Add a marketplace, install a plugin, and invoke skills as slash commands:</p>
+              <pre class="code-block">/plugin marketplace add artemnovitckii/claude-animation-skills
+/plugin install animation-skills@claude-animation-skills
+/animation-skills:roblox TITLE: The Town Where Lies Become Bricks
+
+# Manage plugins:
+/plugin list
+/plugin disable animation-skills
+/plugin enable animation-skills
+/plugin remove animation-skills</pre>
+            </section>
+
+            <section id="storage">
+              <h2>06. Storage &amp; Permissions</h2>
               <ul>
-                <li><strong>Permission modes:</strong> <code>read-only</code>, <code>workspace-write</code>, and <code>full-access</code>.</li>
-                <li><strong>Persistent state:</strong> Sessions, events, todos, plugins, and <code>.env</code> credentials live in <code>~/.zeroharness/</code> across upgrades.</li>
-                <li><strong>Steer &amp; Interrupt:</strong> Queue a steer message for the next step or use Force Steer to cancel active thinking or tool calls mid-turn.</li>
+                <li><strong>Global storage:</strong> <code>~/.zeroharness/</code> stores <code>sessions.db</code>, <code>extensions.json</code>, <code>plugins/</code>, <code>marketplaces/</code>, and <code>.env</code> provider keys across upgrades.</li>
+                <li><strong>Permission modes:</strong> <code>read-only</code> blocks writes and shell commands; <code>workspace-write</code> allows writes only inside the workspace root; <code>full-access</code> allows unrestricted execution.</li>
               </ul>
             </section>
           </article>
@@ -111,7 +129,7 @@ asyncio.run(main())</pre>
 
   <footer>
     <div class="wrap foot">
-      <span>zeroharness · Built by TrixSec · MIT License</span>
+      <span>zeroharness · TrixSec · MIT License</span>
       <div class="foot-links">
         <a href="./index.html">Home</a>
         <a href="./product.html">Product</a>

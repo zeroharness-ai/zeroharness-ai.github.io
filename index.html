@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZeroHarness | The zero-dependency coding agent</title>
-  <meta name="description" content="Open-source, zero-dependency Python coding agent runtime and bundled local Web UI. Built for long-horizon coding runs with any model." />
+  <title>ZeroHarness | The open source coding agent</title>
+  <meta name="description" content="ZeroHarness is an open source coding agent runtime in Python with zero third-party runtime dependencies. Use it from the local Web UI, CLI, or Python SDK." />
   <link rel="icon" type="image/svg+xml" href="./assets/zeroharness-mark.svg" />
   <link rel="icon" type="image/png" href="./assets/zeroharness-mark.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -38,11 +38,11 @@
       <section class="hero">
         <div class="hero-tag">
           <span class="dot"></span>
-          <span>v0.4.11 · Zero Python runtime dependencies · MIT License</span>
+          <span>v0.4.11 · MIT · Python 3.11+ · dependencies = []</span>
         </div>
-        <h1>The zero-dependency coding agent</h1>
+        <h1>The open source coding agent</h1>
         <p class="lead">
-          Open-source Python agent runtime and bundled local Web UI. Built for long-horizon coding runs with any model, persistent SQLite memory, and zero dependency conflicts.
+          Bring your own model and API key, including local models. ZeroHarness runs on your machine from the local Web UI, the CLI, or your own Python code.
         </p>
 
         <div class="install-box">
@@ -58,34 +58,34 @@
         </div>
 
         <div class="hero-actions">
-          <a class="btn-primary" href="./docs.html">Read Docs</a>
-          <a class="btn-secondary" href="./product.html">Explore Product</a>
+          <a class="btn-primary" href="./docs.html">Read docs</a>
+          <a class="btn-secondary" href="./product.html">Product</a>
           <a class="btn-secondary" href="https://github.com/zeroharness-ai/zeroharness" target="_blank" rel="noopener">GitHub</a>
         </div>
       </section>
 
-      <section id="surfaces">
+      <section id="products">
         <div class="sec-head">
-          <h2>Surfaces</h2>
-          <span class="mono-note">Web UI · Python SDK · CLI · Plugins</span>
+          <h2>Products</h2>
+          <span class="mono-note">Web UI · CLI · Python SDK · Plugins</span>
         </div>
 
         <div class="surface-tabs">
           <button class="surface-card active" type="button" data-surface="webui">
-            <div class="title">Local Web UI</div>
-            <div class="sub">Elevated Hairline Feed, Mission Dock TODO, File Viewer, and Subagent Portal Dive.</div>
+            <div class="title">Web UI</div>
+            <div class="sub">Sessions, tabs, file viewer, built-in browser, and live task dock on macOS, Windows and Linux.</div>
+          </button>
+          <button class="surface-card" type="button" data-surface="cli">
+            <div class="title">CLI &amp; Server</div>
+            <div class="sub">Single Python package that runs locally or on a remote server over SSH.</div>
           </button>
           <button class="surface-card" type="button" data-surface="sdk">
-            <div class="title">Python SDK</div>
-            <div class="sub">O(1) lazy imports with Agent, Runtime, Swarm, and custom @tool decorators.</div>
+            <div class="title">SDK</div>
+            <div class="sub">Drive ZeroHarness from your own Python scripts, CI jobs and tools.</div>
           </button>
           <button class="surface-card" type="button" data-surface="plugins">
-            <div class="title">Plugin Marketplaces</div>
-            <div class="sub">Add marketplaces and invoke /plugin:skill slash commands directly.</div>
-          </button>
-          <button class="surface-card" type="button" data-surface="server">
-            <div class="title">Stdlib Server</div>
-            <div class="sub">Asyncio REST/SSE server, SQLite storage, and WebSocket CDP browser control.</div>
+            <div class="title">Plugins</div>
+            <div class="sub">Install GitHub plugins or marketplaces and run /plugin:skill commands.</div>
           </button>
         </div>
 
@@ -93,7 +93,7 @@
           <div class="preview-bar">
             <span class="preview-dots"><i></i><i></i><i></i></span>
             <span id="previewTitle">127.0.0.1:8765 · zeroharness web</span>
-            <span>MIT</span>
+            <span>v0.4.11</span>
           </div>
           <div class="preview-body" id="previewBody"></div>
         </div>
@@ -102,59 +102,66 @@
       <section id="features">
         <div class="sec-head">
           <h2>What is ZeroHarness?</h2>
-          <span class="mono-note">dependencies = [] in pyproject.toml</span>
+          <span class="mono-note"><a href="./docs.html">Read the docs</a></span>
         </div>
 
         <div class="grid">
           <div class="cell">
-            <h3>Zero Python dependencies</h3>
-            <p>Runs entirely on Python's standard library (asyncio, sqlite3, http, urllib, subprocess). No virtualenv conflicts.</p>
-          </div>
-          <div class="cell">
             <h3>Any model</h3>
-            <p>Bring your own model and API endpoint with per-model reasoning effort tiers and zero vendor lock-in.</p>
+            <p>Connect OpenAI, Anthropic, Gemini, OpenRouter, NVIDIA, or local OpenAI-compatible servers.</p>
           </div>
           <div class="cell">
-            <h3>Cache-stable tool search</h3>
-            <p>Deferred tool discovery via tool_search keeps prompt prefix caching intact across 200+ step runs.</p>
+            <h3>Zero Python dependencies</h3>
+            <p>Built on the Python standard library (asyncio, sqlite3, http, subprocess) with no third-party pip packages.</p>
           </div>
           <div class="cell">
-            <h3>Streaming pre-execution</h3>
-            <p>Starts executing safe read-only tools while the model is still streaming tokens to cut turn latency.</p>
+            <h3>Multi-session</h3>
+            <p>Start multiple agents in parallel on the same project with isolated tabs and git worktrees.</p>
           </div>
           <div class="cell">
-            <h3>4-pass fuzzy edits</h3>
-            <p>edit_file and multi_edit handle indentation drift cleanly and suppress redundant read-back loops.</p>
+            <h3>Plugins</h3>
+            <p>Install plugins from GitHub or marketplaces and hook into agent, tool, and prompt lifecycle events.</p>
           </div>
           <div class="cell">
-            <h3>Atomic topic memory</h3>
-            <p>memory_write maintains per-topic markdown files with YAML frontmatter and a deduplicated MEMORY.md index.</p>
+            <h3>MCP servers</h3>
+            <p>Connect local stdio and remote HTTP/SSE MCP servers to give agents new tools.</p>
           </div>
           <div class="cell">
-            <h3>Concurrent subagents</h3>
-            <p>Run parallel subagents in isolated workspaces or git worktrees and inspect them via Subagent Portal Dive.</p>
+            <h3>Custom agents</h3>
+            <p>Spawn specialized subagents with their own prompts, models, and tools, and inspect them in Portal Dive.</p>
           </div>
           <div class="cell">
-            <h3>Live force-steering</h3>
-            <p>Queue guidance for the next step or Force Steer to cancel active thinking or tool calls mid-run.</p>
+            <h3>Agent skills</h3>
+            <p>Teach agents reusable workflows with SKILL.md files and invoke them via /plugin:skill.</p>
           </div>
           <div class="cell">
-            <h3>Permission modes</h3>
-            <p>Switch cleanly between read-only, workspace-write, and full-access per session with persistent rules.</p>
+            <h3>Custom commands</h3>
+            <p>Run built-in slash commands like /compact, /diff, /review, /doctor, and /plugin anytime.</p>
+          </div>
+          <div class="cell">
+            <h3>Permissions</h3>
+            <p>Choose read-only, workspace-write, or full-access with persistent allow and deny rules.</p>
           </div>
         </div>
       </section>
 
       <section id="start" style="border-bottom: 0;">
-        <div class="cta-box">
-          <div>
-            <h3>Get started with ZeroHarness</h3>
-            <p>Install from PyPI and launch the local Web UI in seconds.</p>
+        <div class="sec-head">
+          <h2>Get started</h2>
+          <span class="mono-note">01 Install · 02 Add key · 03 Run</span>
+        </div>
+        <div class="grid">
+          <div class="cell">
+            <h3>01 · Install</h3>
+            <p>Install from PyPI with <code>pip install zeroharness</code> (requires Python 3.11+).</p>
           </div>
-          <div class="hero-actions" style="margin-top: 0;">
-            <a class="btn-primary" href="./docs.html">Quickstart Docs</a>
-            <a class="btn-secondary" href="./changelog.html">Changelog</a>
-            <a class="btn-secondary" href="https://pypi.org/project/zeroharness/" target="_blank" rel="noopener">PyPI (v0.4.11)</a>
+          <div class="cell">
+            <h3>02 · Configure a model</h3>
+            <p>Add your provider API key in the Web UI Providers page or in <code>~/.zeroharness/.env</code>.</p>
+          </div>
+          <div class="cell">
+            <h3>03 · Start coding</h3>
+            <p>Run <code>zeroharness web</code> for the browser UI or <code>zeroharness run "..."</code> in your shell.</p>
           </div>
         </div>
       </section>
@@ -163,7 +170,7 @@
 
   <footer>
     <div class="wrap foot">
-      <span>zeroharness · Built by TrixSec · MIT License</span>
+      <span>zeroharness · TrixSec · MIT License</span>
       <div class="foot-links">
         <a href="./product.html">Product</a>
         <a href="./docs.html">Docs</a>
@@ -201,14 +208,24 @@
           <div class="shot-grid">
             <div class="shot-card">
               <img src="./assets/webui-home.png" alt="ZeroHarness Local Web UI Home" />
-              <div class="shot-cap"><span>Web UI Home</span><span>zeroharness web</span></div>
+              <div class="shot-cap"><span>Session Home</span><span>zeroharness web</span></div>
             </div>
             <div class="shot-card">
               <img src="./assets/webui-working-steps.png" alt="ZeroHarness Elevated Hairline Feed and Mission Dock TODO" />
-              <div class="shot-cap"><span>Elevated Hairline Feed &amp; Mission Dock</span><span>33 tools · 26 written</span></div>
+              <div class="shot-cap"><span>Hairline Feed &amp; Mission Dock</span><span>33 tools · 26 written</span></div>
             </div>
           </div>
         `
+      },
+      cli: {
+        title: 'terminal · zeroharness',
+        html: `<pre style="margin:0;white-space:pre-wrap;">$ zeroharness web --no-open
+ZeroHarness v0.4.11 listening on http://127.0.0.1:8765
+Storage : ~/.zeroharness/sessions.db
+
+$ zeroharness run "Add unit tests for auth.py and run pytest"
+$ zeroharness version
+0.4.11</pre>`
       },
       sdk: {
         title: 'python · harness/__init__.py',
@@ -231,14 +248,6 @@ Added marketplace: claude-animation-skills (1 plugin)
 Installed animation-skills. Plugin is now active (16 skills).
 
 &gt; /animation-skills:roblox TITLE: The Town Where Lies Become Bricks</pre>`
-      },
-      server: {
-        title: 'zeroharness-server · asyncio + SQLite',
-        html: `<pre style="margin:0;white-space:pre-wrap;">$ zeroharness web --no-open
-ZeroHarness v0.4.11 listening on http://127.0.0.1:8765
-Storage : ~/.zeroharness/sessions.db (SQLite)
-Static  : /app/ (bundled React Web UI)
-Stream  : SSE /runs/stream · REST /sessions · CDP WebSocket</pre>`
       }
     };
 

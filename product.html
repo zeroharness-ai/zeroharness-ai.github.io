@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Product | ZeroHarness</title>
-  <meta name="description" content="ZeroHarness Local Web UI, Python SDK, Subagent Portal Dive, and Plugin Marketplaces." />
+  <meta name="description" content="Web UI, CLI, Python SDK, subagents, MCP servers, and plugin marketplaces in ZeroHarness." />
   <link rel="icon" type="image/svg+xml" href="./assets/zeroharness-mark.svg" />
   <link rel="icon" type="image/png" href="./assets/zeroharness-mark.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -36,61 +36,73 @@
   <main>
     <div class="wrap">
       <section class="page-hero">
-        <div class="hero-tag"><span class="dot"></span><span>Product Surfaces</span></div>
-        <h1>Built for 200-step runs, not toy demos</h1>
+        <div class="hero-tag"><span class="dot"></span><span>Product</span></div>
+        <h1>Web UI, CLI, and Python SDK</h1>
         <p class="lead">
-          Every surface in ZeroHarness shares one SQLite-backed runtime: a local React Web UI, an O(1) Python SDK, a stdlib streaming server, and Claude Code-compatible plugin marketplaces.
+          One local SQLite-backed runtime shared across the browser UI, command line, and Python API.
         </p>
       </section>
 
       <section>
         <div class="sec-head">
-          <h2>Local Web UI</h2>
+          <h2>Web UI</h2>
           <span class="mono-note">zeroharness web</span>
         </div>
         <div class="shot-grid" style="margin-bottom: 24px;">
           <div class="shot-card">
             <img src="./assets/webui-home.png" alt="ZeroHarness Web UI Home" />
-            <div class="shot-cap"><span>Session Home &amp; Composer</span><span>127.0.0.1:8765</span></div>
+            <div class="shot-cap"><span>Session Home</span><span>127.0.0.1:8765</span></div>
           </div>
           <div class="shot-card">
             <img src="./assets/webui-working-steps.png" alt="ZeroHarness Elevated Hairline Feed and Mission Dock" />
-            <div class="shot-cap"><span>Elevated Hairline Feed &amp; Mission Dock</span><span>33 tools · 26 written</span></div>
+            <div class="shot-cap"><span>Hairline Feed &amp; Mission Dock</span><span>33 tools · 26 written</span></div>
           </div>
         </div>
         <div class="grid">
           <div class="cell">
-            <h3>Elevated Hairline Feed</h3>
-            <p>Groups consecutive reads, writes, and searches along a crisp 1px left rail with separate collapsible Thought rows and auto-folding on long runs.</p>
+            <h3>Grouped tool feed</h3>
+            <p>Consecutive reads, writes, and searches group along a 1px rail with separate collapsible Thought rows and auto-folding after 10+ groups.</p>
           </div>
           <div class="cell">
             <h3>Mission Dock TODO</h3>
-            <p>Floating progress capsule above the composer synced directly with SQLite TodoTool state across restarts.</p>
+            <p>Shows active task progress above the composer and stays synced with SQLite TodoTool state across server restarts.</p>
           </div>
           <div class="cell">
             <h3>Subagent Portal Dive</h3>
-            <p>Click any inline subagent pill to dive into its full-canvas stream while the parent session continues running in the background.</p>
+            <p>Click any subagent pill to view its full session stream while the parent session continues running in the background.</p>
+          </div>
+          <div class="cell">
+            <h3>Workspace File Viewer</h3>
+            <p>Click any file chip to open it in the right-side viewer, including read-only inspection of files outside the workspace root.</p>
+          </div>
+          <div class="cell">
+            <h3>Force Steer &amp; Cancel</h3>
+            <p>Queue a steer message for the next step or force-steer to cancel active thinking or tool calls mid-run.</p>
+          </div>
+          <div class="cell">
+            <h3>Built-in Browser</h3>
+            <p>Inspect and drive live pages over WebSocket CDP directly inside the side panel.</p>
           </div>
         </div>
       </section>
 
       <section>
         <div class="sec-head">
-          <h2>Python SDK &amp; Stdlib Server</h2>
-          <span class="mono-note">dependencies = []</span>
+          <h2>Runtime &amp; Tools</h2>
+          <span class="mono-note">src/harness/</span>
         </div>
         <div class="grid">
           <div class="cell">
-            <h3>Lazy O(1) Imports</h3>
-            <p>Importing harness stays fast with minimal RSS memory; heavy subsystems load only when used.</p>
+            <h3>Deferred tool_search</h3>
+            <p>Keeps specialized tools out of the active schema list until searched, preserving prompt prefix caching.</p>
           </div>
           <div class="cell">
-            <h3>Asyncio SSE + REST + CDP</h3>
-            <p>Self-contained server handles SSE event streaming, workspace file reading/editing, and live WebSocket browser control.</p>
+            <h3>4-pass fuzzy edits</h3>
+            <p>edit_file and multi_edit handle indentation and whitespace drift without requiring re-reads.</p>
           </div>
           <div class="cell">
-            <h3>Plugin Marketplaces</h3>
-            <p>Install Claude Code-style marketplaces via /plugin marketplace add and invoke /plugin:skill commands directly.</p>
+            <h3>Atomic MEMORY.md</h3>
+            <p>Writes per-topic markdown files with YAML frontmatter and keeps a deduplicated MEMORY.md index.</p>
           </div>
         </div>
       </section>
@@ -98,11 +110,11 @@
       <section style="border-bottom: 0;">
         <div class="cta-box">
           <div>
-            <h3>Ready to run locally?</h3>
-            <p>Read the quickstart and SDK reference in the docs.</p>
+            <h3>Install ZeroHarness</h3>
+            <p>Works on Windows, macOS, and Linux with Python 3.11+.</p>
           </div>
           <div class="hero-actions" style="margin-top: 0;">
-            <a class="btn-primary" href="./docs.html">Read Docs</a>
+            <a class="btn-primary" href="./docs.html">Read docs</a>
             <a class="btn-secondary" href="https://github.com/zeroharness-ai/zeroharness" target="_blank" rel="noopener">GitHub</a>
           </div>
         </div>
@@ -112,7 +124,7 @@
 
   <footer>
     <div class="wrap foot">
-      <span>zeroharness · Built by TrixSec · MIT License</span>
+      <span>zeroharness · TrixSec · MIT License</span>
       <div class="foot-links">
         <a href="./index.html">Home</a>
         <a href="./docs.html">Docs</a>
