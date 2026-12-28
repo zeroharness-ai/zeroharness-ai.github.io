@@ -100,16 +100,12 @@ asyncio.run(main())</pre>
 
             <section id="plugins">
               <h2>05. Plugins &amp; Skills</h2>
-              <p>Add a marketplace, install a plugin, and invoke skills as slash commands:</p>
-              <pre class="code-block">/plugin marketplace add artemnovitckii/claude-animation-skills
-/plugin install animation-skills@claude-animation-skills
-/animation-skills:roblox TITLE: The Town Where Lies Become Bricks
-
-# Manage plugins:
+              <p>Install plugins from GitHub or marketplaces and manage them from the composer:</p>
+              <pre class="code-block">/plugin marketplace add &lt;owner/repo&gt;
+/plugin install &lt;plugin&gt;@&lt;marketplace&gt;
 /plugin list
-/plugin disable animation-skills
-/plugin enable animation-skills
-/plugin remove animation-skills</pre>
+/plugin disable &lt;name&gt;
+/plugin remove &lt;name&gt;</pre>
             </section>
 
             <section id="storage">
