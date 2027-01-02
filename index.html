@@ -70,9 +70,13 @@
         </div>
 
         <div class="surface-tabs">
-          <button class="surface-card active" type="button" data-surface="webui">
-            <div class="title">Desktop App &amp; Web UI</div>
-            <div class="sub">Native Windows desktop installer (bundled runtime) plus local Web UI with sessions, file viewer, and live browser.</div>
+          <button class="surface-card active" type="button" data-surface="desktop">
+            <div class="title">Desktop App</div>
+            <div class="sub">Standalone Windows installer (ZeroHarnessSetup.exe) with bundled runtime, silent auto-updates, and zero Python setup.</div>
+          </button>
+          <button class="surface-card" type="button" data-surface="webui">
+            <div class="title">Web UI</div>
+            <div class="sub">Sessions, file viewer, built-in browser, and live task dock on macOS, Windows and Linux.</div>
           </button>
           <button class="surface-card" type="button" data-surface="cli">
             <div class="title">CLI &amp; Server</div>
@@ -91,8 +95,8 @@
         <div class="preview-frame">
           <div class="preview-bar">
             <span class="preview-dots"><i></i><i></i><i></i></span>
-            <span id="previewTitle">127.0.0.1:8765 · zeroharness web</span>
-            <span>v0.4.12</span>
+            <span id="previewTitle">ZeroHarness Desktop · Windows x64</span>
+            <span>v0.4.19</span>
           </div>
           <div class="preview-body" id="previewBody"></div>
         </div>
@@ -200,6 +204,20 @@
     });
 
     const SURFACES = {
+      desktop: {
+        title: 'ZeroHarness Desktop · ZeroHarnessSetup.exe (Windows x64)',
+        html: `
+          <div class="shot-grid" style="grid-template-columns: 1fr;">
+            <div class="shot-card">
+              <img src="./assets/desktop-app.jpg" alt="ZeroHarness Desktop App (Windows)" />
+              <div class="shot-cap">
+                <span>ZeroHarness Desktop (Bundled Runtime · Frameless WebView2)</span>
+                <a href="https://github.com/zeroharness-ai/zeroharness/releases/latest/download/ZeroHarnessSetup.exe" style="color:inherit;text-decoration:underline;">Download ZeroHarnessSetup.exe</a>
+              </div>
+            </div>
+          </div>
+        `
+      },
       webui: {
         title: '127.0.0.1:8765 · zeroharness web',
         html: `
@@ -223,7 +241,7 @@ Storage : ~/.zeroharness/sessions.db
 
 $ zeroharness run "Add unit tests for auth.py and run pytest"
 $ zeroharness version
-0.4.12</pre>`
+0.4.19</pre>`
       },
       sdk: {
         title: 'python · harness/__init__.py',
@@ -254,7 +272,7 @@ spawn_subagent(role="verifier",   worktree=True)  -&gt; running
       previewTitle.textContent = s.title;
       previewBody.innerHTML = s.html;
     };
-    renderSurface('webui');
+    renderSurface('desktop');
 
     document.querySelectorAll('.surface-card').forEach((card) => {
       card.addEventListener('click', () => {
